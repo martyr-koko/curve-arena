@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curve Arena</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <h1>Curve Arena</h1>
+      <div class="controls">
+        <button id="settingsBtn">Settings</button>
+        <button id="startBtn">Start Round</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+    </header>
+
+    <main class="game-wrap">
+      <canvas id="game"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="panel">
+          <h2>Local Multiplayer</h2>
+          <p>Press your Power key to join. Press Start to begin.</p>
+          <div class="grid">
+            <div class="card"><strong>P1</strong><span>Left: A</span><span>Right: D</span><span>Power: W</span></div>
+            <div class="card"><strong>P2</strong><span>Left: J</span><span>Right: L</span><span>Power: I</span></div>
+            <div class="card"><strong>P3</strong><span>Left: Left Arrow</span><span>Right: Right Arrow</span><span>Power: Up Arrow</span></div>
+            <div class="card"><strong>P4</strong><span>Left: 1</span><span>Right: 3</span><span>Power: 2</span></div>
+          </div>
+          <p class="hint">Crash into any line or wall and you lose the round.</p>
+        </div>
+      </div>
+
+      <div id="scoreboard" class="scoreboard"></div>
+    </main>
+
+    <div id="settingsModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h3>Game Settings</h3>
+          <button class="icon" data-close>&times;</button>
+        </div>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="gameplay">Gameplay</button>
+          <button type="button" class="tab-btn" data-tab="powerups">Power-ups</button>
+        </div>
+        <form id="settingsForm">
+          <div class="tab-content active" data-tab-content="gameplay">
+            <div class="form-grid">
+              <label>Speed <input type="number" step="1" name="speed" /></label>
+              <label>Turn Speed (rad/s) <input type="number" step="0.01" name="turnSpeed" /></label>
+              <label>Line Width (px) <input type="number" step="1" name="lineWidth" /></label>
+              <label>Spawn Grace (s) <input type="number" step="0.05" name="spawnGraceSeconds" /></label>
+              <label>Head Radius Factor <input type="number" step="0.05" name="headRadiusFactor" /></label>
+              <label>Own Ignore Factor <input type="number" step="0.1" name="ownIgnoreFactor" /></label>
+              <label>Mark Radius Factor <input type="number" step="0.05" name="markRadiusFactor" /></label>
+              <label>Border Margin Factor <input type="number" step="0.05" name="borderMarginFactor" /></label>
+              <label>Max Players <input type="number" step="1" min="2" max="8" name="maxPlayers" /></label>
+              <label>Colors (comma-separated) <input type="text" name="colors" placeholder="#22d3ee,#a78bfa,#34d399,#f472b6" /></label>
+              <label>Gaps Enabled <input type="checkbox" name="gapsEnabled" /></label>
+              <label>Gap Every (s) <input type="number" step="0.05" name="gapEverySeconds" /></label>
+              <label>Gap Duration (s) <input type="number" step="0.01" name="gapDurationSeconds" /></label>
+              <label>Gap Jitter (s) <input type="number" step="0.05" name="gapJitterSeconds" /></label>
+            </div>
+          </div>
+          <div class="tab-content" data-tab-content="powerups">
+            <div class="form-grid">
+              <label>Power-ups Enabled <input type="checkbox" name="powerupsEnabled" /></label>
+              <label>Spawn Interval (s) <input type="number" step="0.5" name="powerupSpawnInterval" /></label>
+              <label>Lifetime (s) <input type="number" step="0.5" name="powerupLifetime" /></label>
+              <label>Size (px) <input type="number" step="1" name="powerupSize" /></label>
+              <h4 style="grid-column: 1 / -1; margin: 8px 0 4px 0; font-size: 14px; color: #93c5fd;">Speed Boost</h4>
+              <label>Enabled <input type="checkbox" name="speedBoostEnabled" /></label>
+              <label>Multiplier <input type="number" step="0.1" name="speedBoostMultiplier" /></label>
+              <label>Duration (s) <input type="number" step="0.5" name="speedBoostDuration" /></label>
+              <h4 style="grid-column: 1 / -1; margin: 8px 0 4px 0; font-size: 14px; color: #93c5fd;">Invulnerability</h4>
+              <label>Enabled <input type="checkbox" name="invulnerabilityEnabled" /></label>
+              <label>Duration (s) <input type="number" step="0.5" name="invulnerabilityDuration" /></label>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="settingsReset">Reset Defaults</button>
+            <button type="submit" class="primary">Save & Apply</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>WIP: Bots and Online planned.</span>
+    </footer>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
